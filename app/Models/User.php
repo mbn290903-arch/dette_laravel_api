@@ -9,13 +9,14 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Passport\HasApiTokens;
 
 // #[Fillable(['name', 'email', 'password'])]
 // #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     protected $fillable = [
         'nom',
@@ -24,6 +25,7 @@ class User extends Authenticatable
         'password',
         'role',
         'active',
+        'client_id'
     ];
     protected $hidden = [
         'password',
@@ -35,5 +37,9 @@ class User extends Authenticatable
             'active' => 'boolean',
             'password' => 'hashed',
         ];
+    }
+
+    public function client(){
+        return $this->belongsTo(Client::class);
     }
 }
