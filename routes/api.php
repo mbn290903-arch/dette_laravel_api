@@ -5,6 +5,7 @@ use App\Http\Controllers\RegisterClientController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ClientController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\DetteController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -28,6 +29,7 @@ Route::prefix('v1')->group(function () {
             Route::get('/articles', [ArticleController::class, 'index']);
             Route::get('/articles/{id}', [ArticleController::class, 'show']);
             Route::post('/articles/libelle', [ArticleController::class, 'search']);
+            Route::post('/dettes', [DetteController::class, 'store']);
         });
     });
 });
